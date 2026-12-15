@@ -1,0 +1,15 @@
+{
+  "description": "陰間麻雀館 — platformised online multiplayer mahjong (HK / Guangdong / Japanese)",
+  "name": "yin-jian-ma-que-guan",
+  "private": true,
+  "scripts": {
+    "dev:mobile": "npm --workspace apps/mobile run start",
+    "dev:server": "npm --workspace apps/server run dev",
+    "test": "npm --workspace packages/engine run test"
+  },
+  "version": "0.7.6",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ]
+}

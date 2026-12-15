@@ -7,7 +7,7 @@
     "dev:server": "npm --workspace apps/server run dev",
     "test": "npm --workspace packages/engine run test"
   },
-  "version": "0.7.8",
+  "version": "0.7.9",
   "workspaces": [
     "apps/*",
     "packages/*"

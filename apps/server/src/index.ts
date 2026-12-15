@@ -181,7 +181,7 @@ function maintenanceInfo() { return { enabled: maintenanceActive(), minutes: 30,
 /* ---------- HTTP API ---------- */
 type Ctx = { userId: string; body: any };
 const routes: Record<string, (c: Ctx) => any> = {
-  "GET /health": () => ({ ok: !maintenanceActive(), service: "yin-jian-ma-que-guan", version: "0.7.6", time: now(), maintenance: maintenanceInfo(), permanentWebUrl: "https://yin-jian-ma-que-guan.pages.dev/", permanentApkUrl: "https://yin-jian-ma-que-guan.pages.dev/downloads/yin-jian-ma-que-guan-latest.apk" }),
+  "GET /health": () => ({ ok: !maintenanceActive(), service: "yin-jian-ma-que-guan", version: "0.7.7", time: now(), maintenance: maintenanceInfo(), permanentWebUrl: "https://yin-jian-ma-que-guan.pages.dev/", permanentApkUrl: "https://yin-jian-ma-que-guan.pages.dev/downloads/yin-jian-ma-que-guan-latest.apk" }),
   "POST /api/auth/guest": ({ body }) => {
     const deviceId = String(body.deviceId ?? ""); if (!deviceId) throw err(400, "欠 deviceId");
     if (identityBanned("device", deviceId)) throw err(403, "此裝置已被封禁");

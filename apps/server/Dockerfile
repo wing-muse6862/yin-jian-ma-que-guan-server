@@ -6,9 +6,8 @@ COPY apps/server/package.json apps/server/package.json
 COPY packages packages
 COPY apps/server/src apps/server/src
 COPY apps/server/tsconfig.json apps/server/tsconfig.json
-RUN cd apps/server && npm install --omit=dev --ignore-scripts || true
-RUN npm install -g typescript@6 || true
-RUN cd apps/server && tsc -p tsconfig.json
+RUN cd apps/server && npm install --ignore-scripts
+RUN cd apps/server && npx tsc -p tsconfig.json
 ENV NODE_ENV=production PORT=8787 DB_FILE=/data/yinjian.db
 EXPOSE 8787
 CMD ["node", "apps/server/dist/apps/server/src/index.js"]

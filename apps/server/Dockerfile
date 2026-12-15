@@ -10,6 +10,5 @@ RUN cd apps/server && npm install --omit=dev --ignore-scripts || true
 RUN npm install -g typescript@6 || true
 RUN cd apps/server && tsc -p tsconfig.json
 ENV NODE_ENV=production PORT=8787 DB_FILE=/data/yinjian.db
-VOLUME ["/data"]
 EXPOSE 8787
 CMD ["node", "apps/server/dist/apps/server/src/index.js"]

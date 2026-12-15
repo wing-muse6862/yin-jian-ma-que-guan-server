@@ -1,0 +1,25 @@
+{
+  "name": "yin-jian-ma-que-guan-server",
+  "version": "0.7.6",
+  "private": true,
+  "type": "commonjs",
+  "main": "dist/apps/server/src/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/apps/server/src/index.js",
+    "dev": "tsc -p tsconfig.json && node dist/apps/server/src/index.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test:e2e": "node test/e2e.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/ws": "^8.5.0",
+    "typescript": "~6.0.3"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

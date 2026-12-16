@@ -181,7 +181,7 @@ function maintenanceInfo() { return { enabled: maintenanceActive(), minutes: 30,
 /* ---------- HTTP API ---------- */
 type Ctx = { userId: string; body: any };
 const routes: Record<string, (c: Ctx) => any> = {
-  "GET /health": () => ({ ok: !maintenanceActive(), service: "yin-jian-ma-que-guan", version: "0.7.9", time: now(), maintenance: maintenanceInfo(), permanentWebUrl: "https://yin-jian-ma-que-guan.pages.dev/", permanentApkUrl: "https://yin-jian-ma-que-guan.pages.dev/downloads/yin-jian-ma-que-guan-latest.apk" }),
+  "GET /health": () => ({ ok: !maintenanceActive(), service: "yin-jian-ma-que-guan", version: "0.8.0", time: now(), maintenance: maintenanceInfo(), permanentWebUrl: "https://yin-jian-ma-que-guan.pages.dev/", permanentApkUrl: "https://yin-jian-ma-que-guan.pages.dev/downloads/yin-jian-ma-que-guan-latest.apk" }),
   "POST /api/auth/guest": ({ body }) => {
     const deviceId = String(body.deviceId ?? ""); if (!deviceId) throw err(400, "欠 deviceId");
     if (identityBanned("device", deviceId)) throw err(403, "此裝置已被封禁");
@@ -365,7 +365,7 @@ const routes: Record<string, (c: Ctx) => any> = {
     const nickname = String(body.nickname ?? "").trim().slice(0, 16);
     const preference = String(body.preference ?? "");
     if (!nickname) throw err(400, "請輸入暱稱（唔好填真名、電話等敏感資料）");
-    if (!["hk", "gd", "jp"].includes(preference)) throw err(400, "模式偏好要揀港麻／廣麻／日麻");
+    if (!["hk", "gd", "jp", "tw"].includes(preference)) throw err(400, "模式偏好要揀港麻／廣麻／日麻／台麻");
     return db.tx(() => {
       const existing = db.get("SELECT * FROM bridge_checkins WHERE user_id=? ORDER BY created_at DESC LIMIT 1", userId);
       if (existing) return { ok: true, reused: true, ticket: { nickname: existing.nickname, preference: existing.preference, code: existing.code, status: existing.status }, profile: profileOf(userId) };

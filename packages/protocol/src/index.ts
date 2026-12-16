@@ -15,7 +15,7 @@ export type ServerEvent =
   | "afk_warning" | "warning_screen" | "seat_reclaim" | "ban_notice";
 
 export interface RoomSettings {
-  mode: "hk" | "gd" | "jp";
+  mode: "hk" | "gd" | "jp" | "tw";
   format: "single" | "east" | "hanchan" | "fourWinds";
   players: 3 | 4;
   isPrivate: boolean;

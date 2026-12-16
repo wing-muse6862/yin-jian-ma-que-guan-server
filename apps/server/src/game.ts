@@ -37,12 +37,12 @@ export function canWin(hand: Tile[], meldCount: number): boolean {
   }
   const c = counts(hand);
   for (let i = 0; i < 34; i++) if (c[i] >= 2) {
-    c[i] -= 2; if (removeSets([...c], 4 - meldCount)) return true; c[i] += 2;
+    c[i] -= 2; if (removeSets([...c], (hand.length - 2) / 3)) return true; c[i] += 2;
   }
   return false;
 }
 export function tenpaiWaits(hand: Tile[], meldCount: number): Tile[] {
-  if (hand.length !== 13 - meldCount * 3) return [];
+  if (hand.length % 3 !== 1) return []; // 13隻或台麻16隻
   const waits: Tile[] = []; const c = counts(hand);
   for (let i = 0; i < 34; i++) {
     if (c[i] >= 4) continue;
@@ -69,7 +69,7 @@ function buildWall(players: PlayerCount, seed: string): Tile[] {
 const sortHand = (h: Tile[]) => h.sort((a, b) => idx(a) - idx(b));
 
 export interface MatchConfig {
-  mode: "hk" | "gd" | "jp"; format: MatchFormat; players: PlayerCount;
+  mode: "hk" | "gd" | "jp" | "tw"; format: MatchFormat; players: PlayerCount;
   isPrivate: boolean; tobiEnabled: boolean; autoPlayAllowed: boolean;
 }
 export type GameEvent = { type: string; [k: string]: any };
@@ -103,7 +103,8 @@ export class Match {
   private startHand() {
     this.wall = buildWall(this.cfg.players, `${this.seed}:${this.handIndex}`);
     for (const s of this.seats) { s.hand = []; s.melds = []; s.discards = []; s.riichi = false; }
-    for (let r = 0; r < 13; r++) for (const s of this.seats) s.hand.push(this.wall.pop()!);
+    const dealN = this.cfg.mode === "tw" ? 16 : 13; // 台灣牌16隻
+    for (let r = 0; r < dealN; r++) for (const s of this.seats) s.hand.push(this.wall.pop()!);
     for (const s of this.seats) sortHand(s.hand);
     this.turn = this.dealer; this.phase = "discard"; this.lastDiscard = null;
     this.drawFor(this.dealer, true);
@@ -266,7 +267,7 @@ export class Match {
   }
   private exhaustiveDraw() {
     if (this.turnTimer) clearTimeout(this.turnTimer);
-    const tenpai = this.seats.map((s) => tenpaiWaits(s.hand.slice(0, 13 - s.melds.length * 3), s.melds.length).length > 0);
+    const tenpai = this.seats.map((s) => tenpaiWaits(s.hand.slice(0, (this.cfg.mode === "tw" ? 16 : 13) - s.melds.length * 3), s.melds.length).length > 0);
     const tCount = tenpai.filter(Boolean).length;
     if (tCount > 0 && tCount < this.seats.length)
       this.seats.forEach((_, i) => { this.points[i] += tenpai[i] ? 3000 / tCount : -3000 / (this.seats.length - tCount); });

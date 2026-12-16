@@ -1,6 +1,6 @@
 {
   "name": "yin-jian-ma-que-guan-server",
-  "version": "0.7.9",
+  "version": "0.8.0",
   "private": true,
   "type": "commonjs",
   "main": "dist/apps/server/src/index.js",
